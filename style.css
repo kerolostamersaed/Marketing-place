@@ -1,0 +1,127 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f4f6f9;
+    --sidebar-bg: #1e293b;
+    --sidebar-hover: #334155;
+}
+
+body {
+    background-color: var(--bg);
+    font-family: 'Tajawal', 'Segoe UI', sans-serif;
+}
+
+/* ===== صفحات تسجيل الدخول / التسجيل ===== */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.auth-card h2 {
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== لوحة التحكم ===== */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: var(--sidebar-bg);
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding-top: 1rem;
+}
+
+.sidebar .brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 0.8rem 1.2rem 1.5rem;
+    border-bottom: 1px solid #334155;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    padding: 0.75rem 1.2rem;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: var(--sidebar-hover);
+    color: #fff;
+    border-right: 3px solid var(--primary);
+}
+
+.main-content {
+    margin-right: 250px;
+    padding: 2rem;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-right: 4px solid var(--primary);
+}
+
+.stat-card h3 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.stat-card p {
+    color: #64748b;
+    margin: 0;
+}
+
+.card-table {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.product-img-preview {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.badge-status {
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+    }
+    .main-content {
+        margin-right: 0;
+    }
+}

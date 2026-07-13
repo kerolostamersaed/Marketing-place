@@ -1,0 +1,14 @@
+<div class="sidebar">
+    <div class="brand">🛍️ منصتي</div>
+    <a href="/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">🏠 الرئيسية</a>
+    <a href="/products" class="<%= active === 'products' ? 'active' : '' %>">📦 منتجاتي</a>
+    <a href="/orders" class="<%= active === 'orders' ? 'active' : '' %>">🧾 الطلبات</a>
+    <a href="/customers" class="<%= active === 'customers' ? 'active' : '' %>">👥 العملاء</a>
+    <a href="/stats" class="<%= active === 'stats' ? 'active' : '' %>">📊 الإحصائيات</a>
+    <a href="/profile" class="<%= active === 'profile' ? 'active' : '' %>">👤 الملف الشخصي</a>
+    <form action="/logout" method="POST" style="margin-top: 1rem;">
+        <button type="submit" style="background:none;border:none;width:100%;text-align:right" class="text-decoration-none">
+            <a style="pointer-events:none">🚪 تسجيل الخروج</a>
+        </button>
+    </form>
+</div>

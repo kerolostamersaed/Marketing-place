@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <% var title = 'الملف الشخصي' %>
+    <%- include('partials/head') %>
+</head>
+<body>
+<% var active = 'profile' %>
+<%- include('partials/sidebar') %>
+
+<div class="main-content">
+    <h2 class="mb-4">الملف الشخصي والإعدادات</h2>
+
+    <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+    <% if (message) { %>
+        <div class="alert alert-success"><%= message %></div>
+    <% } %>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card-table">
+                <h4 class="mb-3">البيانات الشخصية</h4>
+                <div class="text-center mb-3">
+                    <% if (user.ProfileImage) { %>
+                        <img src="<%= user.ProfileImage %>" class="rounded-circle" style="width:100px;height:100px;object-fit:cover;">
+                    <% } else { %>
+                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto" style="width:100px;height:100px;font-size:2.5rem;">👤</div>
+                    <% } %>
+                </div>
+                <form method="POST" action="/profile/update" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">الصورة الشخصية</label>
+                        <input type="file" name="profileImage" class="form-control" accept="image/*">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الاسم</label>
+                        <input type="text" name="name" class="form-control" value="<%= user.Name %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" name="email" class="form-control" value="<%= user.Email %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" name="phone" class="form-control" value="<%= user.Phone %>" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card-table">
+                <h4 class="mb-3">تغيير كلمة المرور</h4>
+                <form method="POST" action="/profile/change-password">
+                    <div class="mb-3">
+                        <label class="form-label">كلمة المرور الحالية</label>
+                        <input type="password" name="currentPassword" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">كلمة المرور الجديدة</label>
+                        <input type="password" name="newPassword" class="form-control" required minlength="6">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">تأكيد كلمة المرور الجديدة</label>
+                        <input type="password" name="confirmNewPassword" class="form-control" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary">تغيير كلمة المرور</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

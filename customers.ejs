@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <% var title = 'العملاء' %>
+    <%- include('partials/head') %>
+</head>
+<body>
+<% var active = 'customers' %>
+<%- include('partials/sidebar') %>
+
+<div class="main-content">
+    <h2 class="mb-4">العملاء</h2>
+
+    <div class="card-table">
+        <% if (customers.length === 0) { %>
+            <p class="text-muted text-center py-4">لا يوجد عملاء بعد.</p>
+        <% } else { %>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>الهاتف</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>عدد الطلبات</th>
+                        <th>إجمالي المشتريات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% customers.forEach(c => { %>
+                    <tr>
+                        <td><%= c.Name %></td>
+                        <td><%= c.Phone %></td>
+                        <td><%= c.Email %></td>
+                        <td><%= c.OrdersCount %></td>
+                        <td><%= c.TotalSpent.toFixed(2) %></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <% } %>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <% var title = 'الطلبات' %>
+    <%- include('partials/head') %>
+</head>
+<body>
+<% var active = 'orders' %>
+<%- include('partials/sidebar') %>
+
+<div class="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>الطلبات</h2>
+        <a href="/orders/add" class="btn btn-primary">+ إضافة طلب</a>
+    </div>
+
+    <div class="card-table">
+        <% if (orders.length === 0) { %>
+            <p class="text-muted text-center py-4">لا توجد طلبات بعد.</p>
+        <% } else { %>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>المنتج</th>
+                        <th>العميل</th>
+                        <th>الكمية</th>
+                        <th>الإجمالي</th>
+                        <th>الحالة</th>
+                        <th>التاريخ</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% orders.forEach(o => { %>
+                    <tr>
+                        <td>#<%= o.OrderID %></td>
+                        <td><%= o.ProductName %></td>
+                        <td><%= o.CustomerName %></td>
+                        <td><%= o.Quantity %></td>
+                        <td><%= o.TotalPrice.toFixed(2) %></td>
+                        <td>
+                            <form action="/orders/status/<%= o.OrderID %>" method="POST" class="d-inline">
+                                <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    <option value="قيد الانتظار" <%= o.Status === 'قيد الانتظار' ? 'selected' : '' %>>قيد الانتظار</option>
+                                    <option value="قيد التنفيذ" <%= o.Status === 'قيد التنفيذ' ? 'selected' : '' %>>قيد التنفيذ</option>
+                                    <option value="تم التسليم" <%= o.Status === 'تم التسليم' ? 'selected' : '' %>>تم التسليم</option>
+                                    <option value="ملغي" <%= o.Status === 'ملغي' ? 'selected' : '' %>>ملغي</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td><%= new Date(o.OrderDate).toLocaleDateString('ar-EG') %></td>
+                        <td>
+                            <form action="/orders/delete/<%= o.OrderID %>" method="POST" onsubmit="return confirm('هل تريد حذف هذا الطلب؟')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">حذف</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <% } %>
+    </div>
+</div>
+</body>
+</html>

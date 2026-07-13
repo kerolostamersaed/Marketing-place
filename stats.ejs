@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <% var title = 'الإحصائيات' %>
+    <%- include('partials/head') %>
+</head>
+<body>
+<% var active = 'stats' %>
+<%- include('partials/sidebar') %>
+
+<div class="main-content">
+    <h2 class="mb-4">الإحصائيات</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3><%= productsCount %></h3>
+                <p>عدد المنتجات</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3><%= ordersCount %></h3>
+                <p>عدد الطلبات</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3><%= customersCount %></h3>
+                <p>عدد العملاء</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3><%= totalSales.toFixed(2) %></h3>
+                <p>إجمالي المبيعات</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card-table h-100">
+                <h4 class="mb-3">أكثر منتج مبيعًا</h4>
+                <% if (bestSelling) { %>
+                    <p class="fs-5">🏆 <%= bestSelling.ProductName %></p>
+                    <p class="text-muted">تم بيع <%= bestSelling.TotalSold %> قطعة</p>
+                <% } else { %>
+                    <p class="text-muted">لا توجد بيانات مبيعات بعد.</p>
+                <% } %>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card-table h-100">
+                <h4 class="mb-3">الطلبات حسب الحالة</h4>
+                <% if (salesByStatus.length === 0) { %>
+                    <p class="text-muted">لا توجد بيانات بعد.</p>
+                <% } else { %>
+                    <ul class="list-group">
+                        <% salesByStatus.forEach(s => { %>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><%= s.Status %></span>
+                                <span class="badge bg-primary rounded-pill"><%= s.count %></span>
+                            </li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
